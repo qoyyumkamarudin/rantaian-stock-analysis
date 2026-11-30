@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07130f" />
+  <title>Rantaian — Shariah Stock Intelligence</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Rantaian home"><span class="brand-mark"><i></i><i></i><i></i></span><span>rantaian</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span><b data-i18n="overview">Overview</b></button>
+        <button class="nav-item" data-view="markets"><span>◫</span><b data-i18n="markets">Markets</b></button>
+        <button class="nav-item" data-view="watchlist"><span>☆</span><b data-i18n="watchlist">Watchlist</b></button>
+        <button class="nav-item" data-view="dividends"><span>◉</span><b data-i18n="dividends">Dividends</b></button>
+        <button class="nav-item" data-view="alerts"><span>♧</span><b data-i18n="alerts">Alerts</b></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="settings"><span>⚙</span><b data-i18n="settings">Settings</b></button>
+        <div class="user"><div class="avatar">MA</div><div><strong>Muaz A.</strong><small>Pro investor</small></div></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="crumb"><span id="eyebrow">Monday, 30 November</span><h1 id="page-title">Good morning, Muaz</h1></div>
+        <div class="top-actions">
+          <button class="icon-button" id="theme-toggle" aria-label="Toggle dark mode">☾</button>
+          <button class="icon-button notification" aria-label="Notifications">♧<em>3</em></button>
+          <button class="ask-button" id="ask-ai"><span>✦</span><span data-i18n="askAI">Ask Rantaian AI</span></button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <section class="hero-card">
+          <div><p class="kicker" data-i18n="portfolioValue">Portfolio value</p><div class="portfolio-value">RM 128,460<span>.80</span></div><p class="gain">↗ +RM 2,840.25 <span>(+2.26%)</span> <small data-i18n="today">today</small></p></div>
+          <div class="hero-actions"><button class="pill active" data-period="1D">1D</button><button class="pill" data-period="1W">1W</button><button class="pill" data-period="1M">1M</button><button class="pill" data-period="1Y">1Y</button><button class="outline-button" id="add-alert">+ <span data-i18n="newAlert">New alert</span></button></div>
+          <div class="hero-chart"><svg viewBox="0 0 800 220" preserveAspectRatio="none" aria-label="Portfolio performance chart"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#82e5ae" stop-opacity=".28"/><stop offset="1" stop-color="#82e5ae" stop-opacity="0"/></linearGradient></defs><path class="grid" d="M0 40H800M0 105H800M0 170H800"/><path class="area" d="M0 175 L45 161 L95 169 L140 132 L175 145 L220 108 L275 120 L322 78 L372 105 L420 66 L465 82 L508 55 L550 75 L600 35 L640 55 L690 20 L735 47 L800 12 V220 H0Z"/><path class="line" d="M0 175 L45 161 L95 169 L140 132 L175 145 L220 108 L275 120 L322 78 L372 105 L420 66 L465 82 L508 55 L550 75 L600 35 L640 55 L690 20 L735 47 L800 12"/></svg><div class="chart-axis"><span>09:00</span><span>11:00</span><span>13:00</span><span>15:00</span><span>17:00</span></div></div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>◌</span><small data-i18n="invested">Total invested</small></div><strong>RM 112,340</strong><p>+12.4% <span data-i18n="allTime">all-time return</span></p></article>
+          <article class="stat-card"><div class="stat-top"><span>◉</span><small data-i18n="divIncome">Dividend income</small></div><strong>RM 4,260</strong><p>+RM 780 <span data-i18n="thisYear">this year</span></p></article>
+          <article class="stat-card"><div class="stat-top"><span>◫</span><small data-i18n="watching">Watching</small></div><strong>16 <small data-i18n="stocks">stocks</small></strong><p>3 <span data-i18n="entrySignals">entry signals</span></p></article>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel"><div class="section-head"><div><p class="kicker" data-i18n="marketPulse">Market pulse</p><h2 data-i18n="shariahCompliant">Shariah-compliant markets</h2></div><button class="text-button" data-view-link="markets" data-i18n="seeAll">See all →</button></div><div class="market-list" id="market-list"></div></section>
+          <section class="panel signals"><div class="section-head"><div><p class="kicker" data-i18n="aiSignals">AI signals</p><h2 data-i18n="opportunities">Opportunities today</h2></div><span class="live-dot">Live</span></div><div id="signal-list"></div></section>
+        </div>
+        <section class="panel watch-panel"><div class="section-head"><div><p class="kicker" data-i18n="weeklyWatchlist">Weekly watchlist</p><h2 data-i18n="curated">Curated for you</h2></div><button class="text-button" data-view-link="watchlist" data-i18n="viewWatchlist">View watchlist →</button></div><div class="stock-table" id="watch-table"></div></section>
+      </section>
+
+      <section id="markets" class="view"><div class="view-header"><p class="kicker">Shariah screened · delayed demo feed</p><h2>Global markets</h2><p>Only companies that pass the selected Shariah criteria are shown.</p></div><div class="market-tabs"><button class="pill active">Bursa Malaysia</button><button class="pill">United States</button></div><div class="panel full"><div class="market-list large" id="all-markets"></div></div></section>
+      <section id="watchlist" class="view"><div class="view-header"><p class="kicker">Auto-refreshed every Monday</p><h2>Your weekly watchlist</h2><p>Screened by momentum, value, dividend quality and Shariah status.</p></div><section class="panel full"><div class="stock-table detailed" id="full-watch-table"></div></section></section>
+      <section id="dividends" class="view"><div class="view-header"><p class="kicker">Income ideas</p><h2>Potential dividends</h2><p>Dividend data is illustrative until a live data provider is connected.</p></div><div class="dividend-grid" id="dividend-grid"></div></section>
+      <section id="alerts" class="view"><div class="view-header"><p class="kicker">Signal centre</p><h2>Alerts</h2><p>Entry and take-profit rules will notify you when the app is connected to a push service.</p></div><section class="panel full"><div id="alerts-list"></div><button class="outline-button wide" id="add-alert-2">+ Create price alert</button></section></section>
+      <section id="settings" class="view"><div class="view-header"><p class="kicker">Personalisation</p><h2>Settings</h2></div><section class="panel settings-panel"><div class="setting"><div><h3>Appearance</h3><p>Use the dark theme for lower-light environments.</p></div><button class="toggle on" id="theme-toggle-2" aria-label="Toggle dark theme"><i></i></button></div><div class="setting"><div><h3>Language / Bahasa</h3><p>Choose your preferred app language.</p></div><select id="language"><option value="en">English</option><option value="ms">Bahasa Melayu</option></select></div><div class="setting"><div><h3>Notifications</h3><p>Enable entry, take-profit and watchlist alerts.</p></div><button class="toggle on"><i></i></button></div></section></section>
+      <section id="stock-detail" class="view stock-detail"></section>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modal"><div class="modal"><button class="close-modal" aria-label="Close">×</button><p class="kicker">Rantaian AI</p><h2>What are you researching?</h2><p>Ask about a Shariah stock, your portfolio, or dividend ideas.</p><div class="ai-input"><input id="ai-question" placeholder="e.g. Is TENAGA a good dividend stock?" /><button id="send-question">↑</button></div><div class="ai-answer" id="ai-answer">I can help analyse the demo watchlist. Connect an approved market-data and AI provider to enable research grounded in live filings and prices.</div></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
