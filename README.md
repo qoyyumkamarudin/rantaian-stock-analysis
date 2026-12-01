@@ -19,3 +19,11 @@ Then visit `http://localhost:4173`.
 
 All market figures in this MVP are illustrative—not live prices or investment advice.
 
+## Supabase + Firebase setup
+
+1. Run `supabase/schema.sql` once in the Supabase SQL Editor.
+2. Copy `config.example.js` to `config.js`, fill only public browser values, and do not commit secret keys.
+3. Store market-data, OpenAI and Firebase service-account credentials exclusively as Supabase Edge Function secrets.
+4. Deploy `supabase/functions/alert-engine` and schedule it with Supabase Cron after selecting a licensed market-data provider.
+5. Replace the Firebase service-worker placeholder using the Firebase project web configuration before enabling notification permission in the app.
+
